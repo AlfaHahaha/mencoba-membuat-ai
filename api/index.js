@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
 
   const { messages } = req.body;
-  const API_KEY = process.env.OPENROUTER_API_KEY;
+  const API_KEY = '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';
 
   try {
     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {

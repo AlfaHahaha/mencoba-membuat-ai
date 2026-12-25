@@ -1,14 +1,15 @@
-const express = require('express');
-const cors = require('cors');
-const app = express();
+export default function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-app.use(cors());
-app.use(express.json());
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
 
-app.get('/', (req, res) => {
-  res.send('AI Proxy is running 🚀');
-});
-
-app.listen(process.env.PORT || 3000, '0.0.0.0', () => {
-  console.log('Server jalan!');
-});
+  res.status(200).json({
+    status: 'AI Proxy is running 🚀',
+    method: req.method,
+    message: 'Backend siap dipakai!'
+  });
+}

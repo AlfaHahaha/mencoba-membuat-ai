@@ -24,7 +24,7 @@ export default async function handler(req, res) {
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer ' + API_KEY,
-          'HTTP-Referer': 'https://mencoba-membuat-ai.vercel.app',
+          'HTTP-Referer': 'https://mencoba-membuat-ai-2rmz.vercel.app',
           'X-Title': 'GeminiXD'
         },
         body: JSON.stringify({
@@ -34,7 +34,16 @@ export default async function handler(req, res) {
         })
       });
 
-      const data = await r.json();
+      const rawText = await r.text();
+
+      let data;
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        return res.status(200).set(cors).json({
+          response: 'OpenRouter gagal balas JSON (status ' + r.status + '): ' + rawText.slice(0, 300)
+        });
+      }
 
       if (data.error) {
         return res.status(200).set(cors).json({
